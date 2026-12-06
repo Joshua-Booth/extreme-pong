@@ -34,7 +34,7 @@ public class Ball : MonoBehaviour
         _player = _game.player;
         _computer = _game.computer;
         rigidBody = GetComponent<Rigidbody2D>();
-        rigidBody.velocity = new Vector2(moveSpeed, -3f);
+        rigidBody.linearVelocity = new Vector2(moveSpeed, -3f);
         ballDirection = Vector2.right;
         audioSource = GetComponent<AudioSource>();
         ballAnimation = GetComponent<Animator>();
@@ -76,12 +76,12 @@ public class Ball : MonoBehaviour
         // This first statement is never run as the direction is always towards the computer
         if (direction == 1)
         {
-            rigidBody.velocity = new Vector2(moveSpeed, randomHeight);
+            rigidBody.linearVelocity = new Vector2(moveSpeed, randomHeight);
             ballDirection = Vector2.right;
         }
         else
         {
-            rigidBody.velocity = new Vector2(-moveSpeed, randomHeight);
+            rigidBody.linearVelocity = new Vector2(-moveSpeed, randomHeight);
             ballDirection = Vector2.left;
         }
     }
@@ -130,7 +130,7 @@ public class Ball : MonoBehaviour
             audioSource.clip = audioClip;
             audioSource.Play();
             // Change ball direction
-            rigidBody.velocity = new Vector2(moveSpeed, Random.Range(-10, 10 * _game.dificultyConstant));
+            rigidBody.linearVelocity = new Vector2(moveSpeed, Random.Range(-10, 10 * _game.dificultyConstant));
             ballDirection = Vector2.right;
             return;
         }
