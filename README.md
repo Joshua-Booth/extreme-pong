@@ -2,6 +2,10 @@
 
 A single-player take on Pong with a few twists. The computer speeds up as you score, the level and background change at 5, 15 and 25 points, and your high score is saved. It plays in a browser or as a desktop app.
 
+[Play it in your browser](https://extreme-pong.joshuabooth.workers.dev).
+
+Note: the game needs a keyboard, so it won't work on a phone or tablet.
+
 ![Extreme Pong Preview](preview.PNG)
 
 ## Controls
@@ -39,6 +43,17 @@ unity build run .
 The build is a folder of static files, so any static host can serve it. It's compressed with Brotli and has decompression fallback, so the host doesn't need special headers.
 
 Note: a browser can't load the build from a `file://` URL, so serve it from a local server.
+
+## Deploy
+
+The web build is hosted on Cloudflare Workers as static files. Build for the web first, then upload the `Build/web` folder:
+
+```sh
+pnpm wrangler login # once, to sign in to Cloudflare
+pnpm run deploy
+```
+
+Cloudflare rejects any file over 25 MiB, so keep an eye on the files in `Build/web/Build` as the game grows.
 
 ## Build for desktop
 
