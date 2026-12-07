@@ -22,6 +22,12 @@ public class UI_Manager : MonoBehaviour
         computerScoreText.text = playerScore.ToString();
         HighScore = PlayerPrefs.GetInt("HighScore", HighScore);
         HighScoreText.text = "High Score: " + HighScore.ToString();
+
+        // In a browser, Escape goes back to the menu instead of quitting
+        if (Application.platform == RuntimePlatform.WebGLPlayer)
+        {
+            escText.text = "Esc for the menu or p to pause/continue";
+        }
     }
 
     // Update is called once per frame

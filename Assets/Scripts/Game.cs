@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Game : MonoBehaviour
 {
@@ -49,16 +50,24 @@ public class Game : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // Limit the max speed
-        if (_computer.moveSpeed > _computer.maximumSpeed)
-            return;
-        // Computer will gain speed as the player gains points
-        _computer.moveSpeed = (uiManager.playerScore + 1) * 1.05f * dificultyConstant - 0.5f;
+        // Computer will gain speed as the player gains points, until it passes its max speed
+        if (_computer.moveSpeed <= _computer.maximumSpeed)
+        {
+            _computer.moveSpeed = (uiManager.playerScore + 1) * 1.05f * dificultyConstant - 0.5f;
+        }
 
-        //Escape key quits game
+        // Escape quits the game, or goes back to the menu in a browser, where quitting freezes the page
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            Application.Quit();
+            if (Application.platform == RuntimePlatform.WebGLPlayer)
+            {
+                Time.timeScale = 1;
+                SceneManager.LoadScene("Main Menu");
+            }
+            else
+            {
+                Application.Quit();
+            }
         }
 
         //press p to pause/continue game
