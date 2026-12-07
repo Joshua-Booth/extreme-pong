@@ -9,9 +9,11 @@
 #if SHOW_DIAGNOSTICS
     <link rel="stylesheet" href="<<<TemplateData/diagnostics.css>>>">
     <script src="<<<TemplateData/diagnostics.js>>>"></script>
+    <style>#unity-footer { display: block }</style>
 #endif
 #if DEVELOPMENT_PLAYER
   <script src="<<<TemplateData/profiler.js>>>"></script>
+    <style>#unity-footer { display: block }</style>
 #endif
   </head>
   <body>
@@ -139,10 +141,6 @@
         canvas.after(diagnostics_icon);
 #endif
 
-      } else {
-        // Desktop style: Render the game canvas container in a window that can be maximized to fullscreen:
-        fullscreenContainer.style.width = "{{{ WIDTH }}}px";
-        fullscreenContainer.style.height = "{{{ HEIGHT }}}px";
       }
 
 #if BACKGROUND_FILENAME
