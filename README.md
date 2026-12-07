@@ -1,10 +1,10 @@
 # Extreme Pong
 
-A single-player take on Pong with a few twists. The computer speeds up as you score, the level and background change at 5, 15 and 25 points, and your high score is saved. It plays in a browser or as a desktop app.
+A single-player take on Pong with a few twists. The computer speeds up as you score, the level and background change at 5, 15 and 25 points, and your high score is saved.
 
 [Play it in your browser](https://extreme-pong.joshuabooth.workers.dev).
 
-Note: the game needs a keyboard, so it won't work on a phone or tablet.
+Note: it needs a keyboard, so it won't work on a phone or tablet.
 
 ![Extreme Pong Preview](preview.PNG)
 
@@ -16,9 +16,7 @@ Note: the game needs a keyboard, so it won't work on a phone or tablet.
 
 ## Setup
 
-Install Unity 6000.6.12f1 through Unity Hub, with Web Build Support, then open this folder as a project.
-
-Install the commit hooks once, as commits are checked for gitmoji:
+Install Unity 6000.6.12f1 through Unity Hub, with Web Build Support, then open this folder as a project. Then install the commit hooks and Wrangler:
 
 ```sh
 pnpm install
@@ -34,26 +32,20 @@ unity build . --profile WebGL --output-path Build/web
 
 Or in the editor, open File > Build Profiles, pick the WebGL profile and select Build.
 
-To play the last build, run this. It serves the build locally and opens it in your browser.
+To play the last build locally:
 
 ```sh
 unity build run .
 ```
 
-The build is a folder of static files, so any static host can serve it. It's compressed with Brotli and has decompression fallback, so the host doesn't need special headers.
-
-Note: a browser can't load the build from a `file://` URL, so serve it from a local server.
-
 ## Deploy
 
-The web build is hosted on Cloudflare Workers as static files. Build for the web first, then upload the `Build/web` folder:
+The game is hosted on Cloudflare Workers. Build for the web, then:
 
 ```sh
-pnpm wrangler login # once, to sign in to Cloudflare
+pnpm wrangler login # once
 pnpm run deploy
 ```
-
-Cloudflare rejects any file over 25 MiB, so keep an eye on the files in `Build/web/Build` as the game grows.
 
 ## Build for desktop
 
