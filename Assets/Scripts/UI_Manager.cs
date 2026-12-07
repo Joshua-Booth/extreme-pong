@@ -23,7 +23,7 @@ public class UI_Manager : MonoBehaviour
         HighScore = PlayerPrefs.GetInt("HighScore", HighScore);
         HighScoreText.text = "High Score: " + HighScore.ToString();
 
-        // In a browser, Escape goes back to the menu instead of quitting
+        // Change the escape text in a browser
         if (Application.platform == RuntimePlatform.WebGLPlayer)
         {
             escText.text = "Esc for the menu or p to pause/continue";

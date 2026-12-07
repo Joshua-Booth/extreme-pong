@@ -50,17 +50,20 @@ public class Game : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        // Computer will gain speed as the player gains points, until it passes its max speed
+        // Limit the max speed
         if (_computer.moveSpeed <= _computer.maximumSpeed)
         {
+            // Computer will gain speed as the player gains points
             _computer.moveSpeed = (uiManager.playerScore + 1) * 1.05f * dificultyConstant - 0.5f;
         }
 
-        // Escape quits the game, or goes back to the menu in a browser, where quitting freezes the page
+        //Escape key quits game
         if (Input.GetKeyDown(KeyCode.Escape))
         {
+            // Go back to the menu in a browser
             if (Application.platform == RuntimePlatform.WebGLPlayer)
             {
+                // Unpause the game
                 Time.timeScale = 1;
                 SceneManager.LoadScene("Main Menu");
             }
