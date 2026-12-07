@@ -1,6 +1,7 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class Game : MonoBehaviour
 {
@@ -55,10 +56,18 @@ public class Game : MonoBehaviour
             _computer.moveSpeed = (uiManager.playerScore + 1) * 1.05f * dificultyConstant - 0.5f;
         }
 
-        //Escape key quits game
+        // Escape quits the game, or goes back to the menu in a browser, where quitting freezes the page
         if (Input.GetKeyDown(KeyCode.Escape))
         {
-            Application.Quit();
+            if (Application.platform == RuntimePlatform.WebGLPlayer)
+            {
+                Time.timeScale = 1;
+                SceneManager.LoadScene("Main Menu");
+            }
+            else
+            {
+                Application.Quit();
+            }
         }
 
         //press p to pause/continue game
